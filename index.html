@@ -1,1 +1,496 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Revisão de Matemática — Professora Samanta</title>
+<style>
+:root{
+  --navy:#17324d; --blue:#2f6e8e; --sky:#eaf4f8; --gold:#e8a83e;
+  --cream:#fbf8f1; --ink:#17212b; --muted:#667684; --line:#dbe5eb;
+  --green:#2f9e62; --red:#d95b5b; --purple:#7655a5; --orange:#ef7d32;
+  --paper:#fff; --shadow:0 8px 25px rgba(23,50,77,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f3f7f9;color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.58}
+a{color:var(--blue)}
+header{background:linear-gradient(135deg,#102f50,#2f6e8e);color:#fff;border-bottom:5px solid var(--gold)}
+.header-inner{max-width:1150px;margin:auto;padding:19px 22px;display:flex;align-items:center;gap:22px}
+.logo{width:215px;max-height:105px;object-fit:contain;background:#000;border-radius:10px;padding:3px;flex-shrink:0}
+.logo-fallback{display:none;width:175px;min-height:72px;border-radius:12px;background:#fff;color:var(--navy);font-weight:900;text-align:center;align-items:center;justify-content:center;line-height:1.2;padding:10px}
+.header-title h1{font-size:clamp(25px,4vw,39px);line-height:1.12;margin:0}
+.header-title p{margin:7px 0 0;color:#e1edf3}
+nav{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(23,50,77,.06)}
+.nav-inner{max-width:1150px;margin:auto;display:flex;gap:7px;overflow:auto;padding:8px 14px}
+nav a{white-space:nowrap;text-decoration:none;font-weight:700;font-size:13px;padding:8px 11px;border-radius:30px}
+nav a:hover{background:var(--sky)}
+main{max-width:1150px;margin:auto;padding:22px 16px 48px}
+.hero,.card,.question,.result-card{background:var(--paper);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}
+.hero{padding:22px 24px;margin-bottom:22px}
+h2,h3,h4{color:var(--navy);line-height:1.25}
+.hero h2{margin-top:0}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{background:var(--sky);color:var(--navy);padding:6px 11px;border-radius:30px;font-size:12px;font-weight:800}
+.note{background:#fff8e8;border-left:5px solid var(--gold);border-radius:10px;padding:12px 14px;margin:14px 0}
+section{scroll-margin-top:72px;margin-top:29px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:13px}
+.section-head h2{margin:0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.card{padding:18px}
+.card h3{margin:0 0 9px;color:var(--blue)}
+.card h4{margin:15px 0 7px}
+.card p:first-of-type{margin-top:5px}
+.formula{background:#f3f9fc;border:1px dashed #9abccc;border-radius:10px;padding:10px 13px;margin:10px 0;font-weight:700;color:#17324d}
+table{width:100%;border-collapse:collapse;margin:12px 0;background:#fff}
+th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{background:#edf4f9;color:var(--navy)}
+.visual{background:var(--cream);border:1px solid #eadfc9;border-radius:14px;padding:10px;margin:12px 0}
+.visual svg{width:100%;height:auto;display:block;max-height:265px}
+.caption{font-size:12px;color:var(--muted);margin:6px 2px 0}
+.callout{display:flex;gap:10px;align-items:flex-start;background:#f6f8fb;padding:11px;border-radius:10px;margin:10px 0}
+.callout b{color:var(--navy)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.step{background:#f1f6f8;border-radius:10px;padding:10px 7px;text-align:center;font-size:13px;font-weight:800}
+.topic-tag{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--purple)}
+.question-wrap{display:grid;gap:13px}
+.question{padding:17px}
+.question h3{margin:0 0 8px;font-size:17px}
+.qmeta{font-size:12px;color:var(--muted);margin-bottom:8px}
+.options label{display:block;border:1px solid #dfe7ed;border-radius:10px;padding:9px 11px;margin:7px 0;cursor:pointer}
+.options label:hover{background:#f3f8fb}
+.options input{margin-right:8px}
+.answer-input{padding:10px;border:1px solid #b9cbd5;border-radius:9px;font-size:15px;width:min(100%,220px)}
+.answer-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.match-row{display:grid;grid-template-columns:minmax(180px,1fr) minmax(190px,1fr);gap:10px;align-items:center;margin:8px 0}
+select{width:100%;padding:9px;border:1px solid #b9cbd5;border-radius:9px;background:#fff;font-size:14px}
+.feedback{display:none;padding:11px 13px;margin-top:11px;border-radius:9px;background:#f4f8fa;border-left:4px solid var(--blue)}
+.feedback.correct{display:block;background:#effaf2;border-color:var(--green)}
+.feedback.incorrect{display:block;background:#fff2f2;border-color:var(--red)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+button{border:0;border-radius:10px;padding:12px 17px;background:var(--navy);color:white;font-weight:800;cursor:pointer}
+button.secondary{background:#e9eff3;color:var(--navy)}
+button:hover{filter:brightness(1.07)}
+.results{display:none}
+.result-card{padding:19px;margin-top:14px}
+.pie-row{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.score{font-size:39px;font-weight:900;color:var(--blue)}
+.pie{height:180px;width:180px;border-radius:50%;background:conic-gradient(var(--green) 0deg 0deg,var(--red) 0deg 360deg);box-shadow:inset 0 0 0 2px #fff}
+.legend{display:grid;gap:7px}
+.legend span:before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px;background:currentColor}
+.topic-result{margin:13px 0}
+.topic-result-head{display:flex;justify-content:space-between;gap:10px;font-weight:800}
+.progress{height:11px;border-radius:30px;background:#e8eef2;overflow:hidden;margin-top:5px}
+.progress>div{height:100%;background:var(--blue);width:0}
+.study{background:#fff9eb;border-left:5px solid var(--gold);padding:12px 14px;border-radius:10px;margin:9px 0}
+.key-item{padding:13px 0;border-bottom:1px solid var(--line)}
+.key-item:last-child{border-bottom:0}
+.key-item p{margin:5px 0}
+.small{font-size:12px;color:var(--muted)}
+footer{background:#102f50;color:#fff;padding:24px 18px;margin-top:28px}
+.footer-inner{max-width:1150px;margin:auto}
+footer p{margin:5px 0;color:#e1edf3}
+@media(max-width:850px){.grid2,.grid3{grid-template-columns:1fr}.header-inner{align-items:flex-start;flex-direction:column}.logo,.logo-fallback{width:155px}.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){main{padding:14px 10px 35px}.hero,.card,.question{padding:14px}.match-row{grid-template-columns:1fr}.pie{height:150px;width:150px}}
+@media print{nav,.actions{display:none!important}body{background:#fff}.hero,.card,.question,.result-card{box-shadow:none;break-inside:avoid}.results{display:block!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <img class="logo" src="data:image/webp;base64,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" alt="Logo do Curso Preparatório Professora Samanta"
+      onerror="this.style.display='none';document.getElementById('logoFallback').style.display='flex';">
+    <div class="logo-fallback" id="logoFallback">CURSO PREPARATÓRIO<br>PROFESSORA SAMANTA</div>
+    <div class="header-title">
+      <h1>Matemática — Revisão e Questionário</h1>
+      <p>Probabilidade • Transformações geométricas • Estatística</p>
+    </div>
+  </div>
+</header>
 
+<nav><div class="nav-inner">
+  <a href="#orientacoes">Apresentação</a><a href="#probabilidade">Probabilidade</a>
+  <a href="#transformacoes">Transformações</a><a href="#estatistica">Estatística</a>
+  <a href="#questionario">Questionário</a><a href="#resultado">Desempenho</a>
+</div></nav>
+
+<main>
+<section class="hero" id="orientacoes">
+  <h2>Material de estudo — IV Unidade</h2>
+  <p>Este material retoma os conceitos registrados no caderno e acrescenta o estudo de <b>média, variância e desvio padrão</b>. Leia os exemplos, observe os esquemas e, depois, responda ao questionário sem consultar o resumo.</p>
+  <div class="pills"><span class="pill">3 conteúdos</span><span class="pill">18 questões</span><span class="pill">Correção automática</span><span class="pill">Gráfico de desempenho</span></div>
+</section>
+
+<section id="probabilidade">
+ <div class="section-head"><h2>1. Probabilidade</h2><span class="pill">Espaço amostral • Evento • Chance</span></div>
+ <div class="grid2">
+  <article class="card">
+   <h3>1.1 Conceitos fundamentais</h3>
+   <p><b>Probabilidade</b> é a medida da chance de um evento aleatório acontecer.</p>
+   <p><b>Espaço amostral (S):</b> conjunto de todos os resultados possíveis de um experimento aleatório. No caderno, também aparece como “conjunto universo”.</p>
+   <p><b>Evento (E):</b> subconjunto do espaço amostral, formado pelos resultados que atendem a uma condição.</p>
+   <div class="formula">P(E) = número de resultados favoráveis ÷ número de resultados possíveis</div>
+   <p>Quando todos os resultados têm a mesma chance, a probabilidade pode ser representada por fração, número decimal ou porcentagem.</p>
+   <table><tr><th>Representação</th><th>Exemplo</th></tr><tr><td>Fração</td><td>3/6</td></tr><tr><td>Decimal</td><td>0,5</td></tr><tr><td>Porcentagem</td><td>50%</td></tr></table>
+  </article>
+  <article class="card">
+   <h3>1.2 Exemplo do dado de seis faces</h3>
+   <p>Ao lançar um dado comum, o espaço amostral é:</p>
+   <div class="formula">S = {1, 2, 3, 4, 5, 6}</div>
+   <p>Evento: sair um número primo. Os resultados favoráveis são:</p>
+   <div class="formula">E = {2, 3, 5}</div>
+   <div class="visual">
+    <svg viewBox="0 0 520 170" role="img" aria-label="Dado com seis faces possíveis e destaque dos resultados primos">
+     <rect x="8" y="8" width="504" height="154" rx="14" fill="#fff"/>
+     <g font-family="Arial" text-anchor="middle" font-weight="bold">
+      <g transform="translate(25 38)"><rect width="62" height="62" rx="10" fill="#eaf4f8" stroke="#2f6e8e" stroke-width="2"/><circle cx="31" cy="31" r="6" fill="#17324d"/><text x="31" y="85" font-size="13" fill="#17324d">1</text></g>
+      <g transform="translate(105 38)"><rect width="62" height="62" rx="10" fill="#e8f7ed" stroke="#2f9e62" stroke-width="3"/><circle cx="17" cy="17" r="5" fill="#17324d"/><circle cx="45" cy="45" r="5" fill="#17324d"/><text x="31" y="85" font-size="13" fill="#17324d">2</text></g>
+      <g transform="translate(185 38)"><rect width="62" height="62" rx="10" fill="#e8f7ed" stroke="#2f9e62" stroke-width="3"/><circle cx="17" cy="17" r="5" fill="#17324d"/><circle cx="31" cy="31" r="5" fill="#17324d"/><circle cx="45" cy="45" r="5" fill="#17324d"/><text x="31" y="85" font-size="13" fill="#17324d">3</text></g>
+      <g transform="translate(265 38)"><rect width="62" height="62" rx="10" fill="#eaf4f8" stroke="#2f6e8e" stroke-width="2"/><circle cx="17" cy="17" r="5" fill="#17324d"/><circle cx="45" cy="17" r="5" fill="#17324d"/><circle cx="17" cy="45" r="5" fill="#17324d"/><circle cx="45" cy="45" r="5" fill="#17324d"/><text x="31" y="85" font-size="13" fill="#17324d">4</text></g>
+      <g transform="translate(345 38)"><rect width="62" height="62" rx="10" fill="#e8f7ed" stroke="#2f9e62" stroke-width="3"/><circle cx="17" cy="17" r="5" fill="#17324d"/><circle cx="45" cy="17" r="5" fill="#17324d"/><circle cx="31" cy="31" r="5" fill="#17324d"/><circle cx="17" cy="45" r="5" fill="#17324d"/><circle cx="45" cy="45" r="5" fill="#17324d"/><text x="31" y="85" font-size="13" fill="#17324d">5</text></g>
+      <g transform="translate(425 38)"><rect width="62" height="62" rx="10" fill="#eaf4f8" stroke="#2f6e8e" stroke-width="2"/><circle cx="17" cy="17" r="5" fill="#17324d"/><circle cx="45" cy="17" r="5" fill="#17324d"/><circle cx="17" cy="31" r="5" fill="#17324d"/><circle cx="45" cy="31" r="5" fill="#17324d"/><circle cx="17" cy="45" r="5" fill="#17324d"/><circle cx="45" cy="45" r="5" fill="#17324d"/><text x="31" y="85" font-size="13" fill="#17324d">6</text></g>
+     </g>
+     <text x="260" y="145" font-size="13" fill="#2f9e62" text-anchor="middle" font-weight="bold">Faces destacadas em verde: 2, 3 e 5 (números primos)</text>
+    </svg>
+    <div class="caption">Esquema vetorial didático, elaborado para esta revisão; não é uma imagem gerada por IA.</div>
+   </div>
+   <p>Há 3 resultados favoráveis em 6 possíveis:</p>
+   <div class="formula">P(E) = 3/6 = 1/2 = 0,5 = 50%</div>
+  </article>
+ </div>
+ <div class="card" style="margin-top:15px">
+  <h3>1.3 Dicas importantes</h3>
+  <div class="grid3">
+   <div class="callout"><span>🎯</span><div><b>Evento certo</b><br>Tem probabilidade igual a 1 (100%).</div></div>
+   <div class="callout"><span>🚫</span><div><b>Evento impossível</b><br>Tem probabilidade igual a 0 (0%).</div></div>
+   <div class="callout"><span>⚖️</span><div><b>Evento e espaço amostral</b><br>O evento reúne apenas alguns resultados possíveis, ou todos eles.</div></div>
+  </div>
+ </div>
+</section>
+
+<section id="transformacoes">
+ <div class="section-head"><h2>2. Transformações geométricas</h2><span class="pill">Translação • Rotação • Reflexão</span></div>
+ <div class="grid3">
+  <article class="card">
+   <h3>2.1 Translação</h3>
+   <p>É o deslocamento de uma figura de acordo com um <b>vetor</b>. A figura muda de posição, mas não muda de tamanho nem de forma.</p>
+   <p>Um vetor é um ente matemático caracterizado por <b>módulo (ou intensidade), direção e sentido</b>.</p>
+   <div class="visual">
+    <svg viewBox="0 0 520 245" role="img" aria-label="Translação: dois triângulos congruentes na mesma orientação e um vetor indicando o deslocamento para cima e para a direita">
+     <defs>
+      <marker id="arrT" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+       <path d="M0 0 L10 5 L0 10 Z" fill="#d99a24"/>
+      </marker>
+     </defs>
+     <rect x="5" y="5" width="510" height="235" rx="12" fill="#fffdf8"/>
+     <!-- Posição inicial -->
+     <polygon points="48,190 48,112 126,190" fill="#b8d9e8" stroke="#2f6e8e" stroke-width="4"/>
+     <circle cx="48" cy="190" r="4" fill="#17324d"/>
+     <!-- Posição final: mesmo triângulo, mesma orientação e mesmas dimensões -->
+     <polygon points="346,116 346,38 424,116" fill="#f4dca7" stroke="#b57918" stroke-width="4"/>
+     <circle cx="346" cy="116" r="4" fill="#80550c"/>
+     <!-- Correspondência entre pontos e vetor -->
+     <path d="M48 112 L346 38" fill="none" stroke="#d99a24" stroke-width="5"
+           stroke-linecap="round" marker-end="url(#arrT)"/>
+     <text x="238" y="42" text-anchor="middle" font-size="18" font-weight="bold" fill="#80550c">vetor de translação</text>
+     <text x="84" y="218" text-anchor="middle" font-size="16" fill="#17324d">posição inicial</text>
+     <text x="386" y="145" text-anchor="middle" font-size="16" fill="#17324d">posição final</text>
+     <text x="262" y="174" text-anchor="middle" font-size="13" fill="#667684">mesma forma, tamanho e orientação</text>
+    </svg>
+    <div class="caption">A seta indica a direção e o sentido do deslocamento.</div>
+   </div>
+   <div class="formula">Em coordenadas: (x, y) → (x + a, y + b)</div>
+  </article>
+  <article class="card">
+   <h3>2.2 Rotação</h3>
+   <p>É o giro de uma figura em torno de um ponto fixo, chamado <b>centro de rotação</b>. A rotação considera o ângulo e o sentido do giro.</p>
+   <ul><li>Sentido horário: acompanha o sentido dos ponteiros do relógio.</li><li>Sentido anti-horário: sentido contrário ao dos ponteiros.</li></ul>
+   <div class="visual">
+    <svg viewBox="0 0 330 205" role="img" aria-label="Triângulo girando ao redor de um centro">
+     <defs><marker id="arrR" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#7655a5"/></marker></defs>
+     <circle cx="135" cy="105" r="70" fill="none" stroke="#c5d0d7" stroke-dasharray="5 5" stroke-width="2"/>
+     <polygon points="135,105 135,32 175,105" fill="#c6e1ee" stroke="#2f6e8e" stroke-width="3"/>
+     <polygon points="135,105 207,105 135,145" fill="#eadcf8" stroke="#7655a5" stroke-width="3"/>
+     <circle cx="135" cy="105" r="5" fill="#17324d"/>
+     <path d="M137 22 Q228 15 235 90" fill="none" stroke="#7655a5" stroke-width="3" marker-end="url(#arrR)"/>
+     <text x="145" y="121" fill="#17324d" font-size="12">centro</text><text x="193" y="30" fill="#7655a5" font-size="12">giro</text>
+    </svg>
+    <div class="caption">A figura gira em torno do centro, mantendo forma e tamanho.</div>
+   </div>
+   <div class="formula">Exemplo do caderno: rotação de 45° no sentido horário.</div>
+  </article>
+  <article class="card">
+   <h3>2.3 Reflexão (simetria)</h3>
+   <p>É a transformação que produz uma imagem espelhada em relação a uma reta, chamada <b>eixo de reflexão</b>.</p>
+   <div class="visual">
+    <svg viewBox="0 0 330 205" role="img" aria-label="Reflexão de um triângulo em relação a um eixo vertical">
+     <line x1="165" y1="18" x2="165" y2="184" stroke="#e8a83e" stroke-width="3" stroke-dasharray="6 5"/>
+     <polygon points="55,55 55,145 135,145" fill="#b8d9e8" stroke="#2f6e8e" stroke-width="3"/>
+     <polygon points="275,55 275,145 195,145" fill="#f1d9ac" stroke="#b57918" stroke-width="3"/>
+     <text x="63" y="169" font-size="12" fill="#17324d">figura</text><text x="214" y="169" font-size="12" fill="#17324d">imagem</text>
+     <text x="174" y="28" font-size="12" fill="#80550c">eixo</text>
+    </svg>
+    <div class="caption">Cada ponto e sua imagem ficam à mesma distância do eixo, em lados opostos.</div>
+   </div>
+   <div class="formula">A reflexão inverte a orientação, mas conserva forma e tamanho.</div>
+  </article>
+ </div>
+ <div class="card" style="margin-top:15px">
+  <h3>2.4 Quadro comparativo</h3>
+  <table>
+   <tr><th>Transformação</th><th>O que acontece?</th><th>O que permanece?</th></tr>
+   <tr><td>Translação</td><td>A figura desliza seguindo um vetor.</td><td>Forma, tamanho e orientação.</td></tr>
+   <tr><td>Rotação</td><td>A figura gira em torno de um centro.</td><td>Forma e tamanho.</td></tr>
+   <tr><td>Reflexão</td><td>A figura é espelhada em relação a um eixo.</td><td>Forma e tamanho; a orientação é invertida.</td></tr>
+  </table>
+ </div>
+</section>
+
+<section id="estatistica">
+ <div class="section-head"><h2>3. Estatística</h2><span class="pill">Média • Variância • Desvio padrão</span></div>
+ <div class="grid2">
+  <article class="card">
+   <h3>3.1 Média aritmética</h3>
+   <p>A média é obtida somando todos os valores e dividindo o resultado pela quantidade de valores.</p>
+   <div class="formula">Média = soma dos valores ÷ quantidade de valores</div>
+   <p><b>Exemplo:</b> notas 2, 4, 4 e 6.</p>
+   <div class="formula">Média = (2 + 4 + 4 + 6) ÷ 4 = 16 ÷ 4 = 4</div>
+   <p>A média resume o conjunto em um valor central de referência.</p>
+  </article>
+  <article class="card">
+   <h3>3.2 Variância populacional</h3>
+   <p>A variância indica o quanto os valores estão espalhados em relação à média. Para este exemplo, considere que os quatro valores representam toda a população estudada.</p>
+   <div class="formula">σ² = Σ(xᵢ − μ)² ÷ N</div>
+   <p>Subtraímos a média de cada valor, elevamos cada diferença ao quadrado e calculamos a média desses quadrados.</p>
+   <table>
+    <tr><th>Valor</th><th>Valor − média (4)</th><th>Diferença²</th></tr>
+    <tr><td>2</td><td>−2</td><td>4</td></tr>
+    <tr><td>4</td><td>0</td><td>0</td></tr>
+    <tr><td>4</td><td>0</td><td>0</td></tr>
+    <tr><td>6</td><td>2</td><td>4</td></tr>
+    <tr><th colspan="2">Soma dos quadrados</th><th>8</th></tr>
+   </table>
+   <div class="formula">Variância = 8 ÷ 4 = 2</div>
+  </article>
+  <article class="card">
+   <h3>3.3 Desvio padrão populacional</h3>
+   <p>O desvio padrão é a raiz quadrada da variância. Ele indica, na mesma unidade dos dados, o afastamento típico dos valores em relação à média.</p>
+   <div class="formula">σ = √σ²</div>
+   <div class="formula">Desvio padrão = √2 ≈ 1,41</div>
+   <p>Quanto menor o desvio padrão, mais próximos os valores tendem a estar da média. Quanto maior, mais espalhados eles estão.</p>
+  </article>
+  <article class="card">
+   <h3>3.4 População e amostra: atenção à fórmula</h3>
+   <table>
+    <tr><th>Quando?</th><th>Divisor da soma dos quadrados</th><th>Notação comum</th></tr>
+    <tr><td>Variância populacional</td><td>N (quantidade total de dados)</td><td>σ²</td></tr>
+    <tr><td>Variância amostral</td><td>n − 1</td><td>s²</td></tr>
+   </table>
+   <div class="note"><b>Nesta revisão, os exercícios usam a variância populacional (divisão por N).</b> Quando o estudo for de variância amostral, a fórmula muda: divide-se por n − 1. Não misture as duas fórmulas no mesmo cálculo.</div>
+  </article>
+ </div>
+ <div class="card" style="margin-top:15px">
+  <h3>3.5 Visualizando a dispersão</h3>
+  <p>Veja dois conjuntos com a mesma média (5), mas com espalhamentos diferentes.</p>
+  <div class="grid2">
+   <div class="visual">
+    <b>Conjunto A: 4, 5, 5, 6</b>
+    <svg viewBox="0 0 420 130" role="img" aria-label="Valores próximos de cinco">
+     <line x1="30" y1="85" x2="390" y2="85" stroke="#aab9c2" stroke-width="2"/>
+     <g fill="#2f6e8e"><circle cx="160" cy="85" r="10"/><circle cx="220" cy="85" r="10"/><circle cx="220" cy="85" r="6"/><circle cx="280" cy="85" r="10"/></g>
+     <line x1="220" y1="25" x2="220" y2="102" stroke="#e8a83e" stroke-width="3" stroke-dasharray="5 4"/>
+     <text x="220" y="18" text-anchor="middle" font-size="13" fill="#17324d">média = 5</text>
+     <text x="160" y="115" text-anchor="middle" font-size="12" fill="#17324d">4</text><text x="220" y="115" text-anchor="middle" font-size="12" fill="#17324d">5</text><text x="280" y="115" text-anchor="middle" font-size="12" fill="#17324d">6</text>
+    </svg>
+    <div class="caption">Valores mais concentrados: menor dispersão.</div>
+   </div>
+   <div class="visual">
+    <b>Conjunto B: 1, 3, 7, 9</b>
+    <svg viewBox="0 0 420 130" role="img" aria-label="Valores espalhados ao redor de cinco">
+     <line x1="30" y1="85" x2="390" y2="85" stroke="#aab9c2" stroke-width="2"/>
+     <g fill="#7655a5"><circle cx="60" cy="85" r="10"/><circle cx="140" cy="85" r="10"/><circle cx="300" cy="85" r="10"/><circle cx="380" cy="85" r="10"/></g>
+     <line x1="220" y1="25" x2="220" y2="102" stroke="#e8a83e" stroke-width="3" stroke-dasharray="5 4"/>
+     <text x="220" y="18" text-anchor="middle" font-size="13" fill="#17324d">média = 5</text>
+     <text x="60" y="115" text-anchor="middle" font-size="12" fill="#17324d">1</text><text x="140" y="115" text-anchor="middle" font-size="12" fill="#17324d">3</text><text x="300" y="115" text-anchor="middle" font-size="12" fill="#17324d">7</text><text x="380" y="115" text-anchor="middle" font-size="12" fill="#17324d">9</text>
+    </svg>
+    <div class="caption">Valores mais espalhados: maior dispersão.</div>
+   </div>
+  </div>
+  <p class="small">Os esquemas são ilustrações conceituais, não dados coletados de uma turma.</p>
+ </div>
+</section>
+
+<section id="questionario">
+ <div class="section-head"><h2>4. Questionário</h2><span class="pill">18 questões • 6 por conteúdo</span></div>
+ <p>Responda a todas as questões. Há perguntas de marcar X, cálculos numéricos e associação de conceitos. Nos campos numéricos, use vírgula ou ponto para casas decimais.</p>
+ <div id="questions" class="question-wrap"></div>
+ <div class="actions">
+  <button type="button" onclick="gradeQuiz()">Corrigir e analisar desempenho</button>
+  <button type="button" class="secondary" onclick="resetQuiz()">Limpar respostas</button>
+ </div>
+ <div id="incomplete" class="note" style="display:none">Ainda há questões sem resposta. Complete todas para gerar o diagnóstico corretamente.</div>
+</section>
+
+<section id="resultado" class="results">
+ <div class="section-head"><h2>5. Resultado e diagnóstico</h2><span class="pill">Análise automática</span></div>
+ <div class="result-card">
+  <div class="pie-row">
+   <div><div class="score" id="score">—</div><div id="scoreText">Seu resultado aparecerá após a correção.</div></div>
+   <div class="pie" id="pie" aria-label="Gráfico de pizza de acertos e erros"></div>
+   <div class="legend"><span style="color:var(--green)">Acertos</span><span style="color:var(--red)">Erros</span></div>
+  </div>
+  <p id="studentResult" class="small"></p>
+ </div>
+ <div class="grid2">
+  <div class="result-card"><h3>Facilidade e dificuldade por conteúdo</h3><div id="topicResults"></div></div>
+  <div class="result-card"><h3>Estudo orientado recomendado</h3><div id="studyPlan"></div></div>
+ </div>
+</section>
+</main>
+
+<footer><div class="footer-inner">
+ <b>Curso Preparatório Professora Samanta</b>
+ <p>Material de revisão de Matemática — Probabilidade, Transformações Geométricas e Estatística.</p>
+ <p class="small">Os esquemas visuais desta página são diagramas vetoriais didáticos incorporados ao próprio HTML. Não foram utilizadas imagens geradas por inteligência artificial nem fotografias externas.</p>
+</div></footer>
+
+<script>
+const questions = [
+ {id:1,topic:"Probabilidade",level:"Básica",type:"mc",stem:"Ao lançar um dado comum de seis faces, qual é o espaço amostral?",opts:["S = {1, 2, 3, 4, 5, 6}","S = {2, 4, 6}","S = {1, 3, 5}","S = {0, 1, 2, 3, 4, 5}"],ans:0,why:"O espaço amostral reúne todos os resultados possíveis. Como o dado tem seis faces numeradas de 1 a 6, S = {1, 2, 3, 4, 5, 6}."},
+ {id:2,topic:"Probabilidade",level:"Básica",type:"mc",stem:"No lançamento de um dado, o evento “sair um número primo” é:",opts:["{1, 4, 6}","{2, 3, 5}","{1, 2, 3, 4, 5, 6}","{4, 6}"],ans:1,why:"Os números primos entre 1 e 6 são 2, 3 e 5. O número 1 não é primo."},
+ {id:3,topic:"Probabilidade",level:"Cálculo",type:"number",stem:"Um dado é lançado. Qual é a probabilidade de sair um número par? Responda em fração, decimal ou porcentagem.",answer:["1/2","3/6","0,5","0.5","50%"],display:"1/2 = 3/6 = 0,5 = 50%",why:"Os resultados pares são 2, 4 e 6: três resultados favoráveis em seis possíveis. Portanto, P = 3/6 = 1/2 = 50%."},
+ {id:4,topic:"Probabilidade",level:"Associação",type:"match",stem:"Relacione cada conceito à sua definição.",pairs:[["Espaço amostral","Conjunto de todos os resultados possíveis."],["Evento","Subconjunto do espaço amostral."],["Evento impossível","Evento que não pode acontecer; probabilidade zero."]],why:"O espaço amostral reúne todas as possibilidades; evento é um subconjunto dele; evento impossível não contém resultados favoráveis."},
+ {id:5,topic:"Probabilidade",level:"Interpretação",type:"mc",stem:"Qual é a probabilidade de obter o número 8 ao lançar um dado comum de seis faces?",opts:["0","1/6","1/2","1"],ans:0,why:"O dado comum tem faces numeradas de 1 a 6. Como 8 não pertence ao espaço amostral, o evento é impossível e a probabilidade é 0."},
+ {id:6,topic:"Probabilidade",level:"Cálculo",type:"number",stem:"Ao lançar um dado, qual é a probabilidade de sair um número maior que 4? Informe uma fração simplificada.",answer:["1/3","2/6","0,333","0.333","33,3%","33.3%"],display:"2/6 = 1/3",why:"Os números maiores que 4 são 5 e 6. Assim, existem dois resultados favoráveis em seis possíveis: 2/6 = 1/3."},
+
+ {id:7,topic:"Transformações geométricas",level:"Básica",type:"mc",stem:"A translação de uma figura é:",opts:["Um giro em torno de um ponto fixo.","Um deslocamento seguindo um vetor.","Uma ampliação da figura.","Uma reflexão em relação a uma reta."],ans:1,why:"Na translação, a figura é deslocada conforme um vetor. Sua forma, tamanho e orientação são mantidos."},
+ {id:8,topic:"Transformações geométricas",level:"Básica",type:"mc",stem:"Um vetor é caracterizado por:",opts:["Massa, volume e área.","Módulo (intensidade), direção e sentido.","Apenas comprimento e cor.","Ângulo, perímetro e área."],ans:1,why:"Como está registrado no caderno, o vetor é caracterizado por módulo ou intensidade, direção e sentido."},
+ {id:9,topic:"Transformações geométricas",level:"Básica",type:"mc",stem:"Na rotação de uma figura, ela:",opts:["Desliza sem girar.","É refletida em um eixo.","Gira em torno de um ponto fixo.","Muda obrigatoriamente de tamanho."],ans:2,why:"A rotação é um giro em torno de um centro ou ponto fixo, determinado por um ângulo e um sentido."},
+ {id:10,topic:"Transformações geométricas",level:"Associação",type:"match",stem:"Relacione cada transformação à descrição correta.",pairs:[["Translação","Deslocamento da figura de acordo com um vetor."],["Rotação","Giro em torno de um centro, com ângulo e sentido."],["Reflexão","Imagem espelhada em relação a um eixo."]],why:"Translação desloca, rotação gira e reflexão produz uma imagem espelhada em relação a um eixo."},
+ {id:11,topic:"Transformações geométricas",level:"Cálculo",type:"coords",stem:"O ponto P(2, 1) sofre uma translação pelo vetor (3, −2). Quais são as coordenadas do ponto P'?",why:"Somamos 3 à coordenada x e subtraímos 2 da coordenada y: P' = (2 + 3, 1 − 2) = (5, −1).",x:5,y:-1},
+ {id:12,topic:"Transformações geométricas",level:"Interpretação",type:"mc",stem:"Na reflexão em relação a um eixo, a figura:",opts:["É espelhada e conserva forma e tamanho.","É sempre ampliada.","É deslocada na direção de um vetor.","Gira exatamente 45°."],ans:0,why:"A reflexão produz uma imagem espelhada. A forma e o tamanho são conservados, mas a orientação fica invertida."},
+
+ {id:13,topic:"Estatística",level:"Básica",type:"mc",stem:"Qual é a média aritmética dos valores 4, 6, 8 e 10?",opts:["6","7","8","28"],ans:1,why:"Somamos os valores: 4 + 6 + 8 + 10 = 28. Dividimos por 4: 28/4 = 7."},
+ {id:14,topic:"Estatística",level:"Cálculo",type:"number",stem:"Considere os dados 2, 4, 4 e 6 como toda a população. A média é 4. Qual é a variância populacional?",answer:["2","2,0","2.0"],display:"2",why:"As diferenças em relação à média 4 são −2, 0, 0 e 2. Seus quadrados são 4, 0, 0 e 4. A soma é 8; dividindo pela quantidade total N = 4, temos variância = 8/4 = 2."},
+ {id:15,topic:"Estatística",level:"Cálculo",type:"number",stem:"Usando os dados 2, 4, 4 e 6, cuja variância populacional é 2, calcule o desvio padrão. Responda aproximadamente com duas casas decimais.",answer:["1,41","1.41","1,4","1.4","raiz de 2","√2"],display:"√2 ≈ 1,41",why:"O desvio padrão é a raiz quadrada da variância: σ = √2 ≈ 1,41."},
+ {id:16,topic:"Estatística",level:"Associação",type:"match",stem:"Relacione cada medida estatística à sua definição.",pairs:[["Média","Soma dos valores dividida pela quantidade de valores."],["Variância","Média dos quadrados dos desvios em relação à média (na população)."],["Desvio padrão","Raiz quadrada da variância."]],why:"A média representa o valor médio; a variância mede a dispersão ao quadrado; o desvio padrão é a raiz da variância."},
+ {id:17,topic:"Estatística",level:"Interpretação",type:"mc",stem:"Dois grupos têm a mesma média. O grupo com maior desvio padrão apresenta:",opts:["Valores necessariamente iguais.","Valores, em geral, mais espalhados em relação à média.","Menor quantidade de dados obrigatoriamente.","Média igual a zero."],ans:1,why:"O desvio padrão mede o espalhamento em torno da média. Um valor maior indica maior dispersão dos dados."},
+ {id:18,topic:"Estatística",level:"Cálculo",type:"number",stem:"Em uma pesquisa, os valores foram 1, 1, 3 e 3. Qual é a média aritmética?",answer:["2","2,0","2.0"],display:"2",why:"Somamos os valores: 1 + 1 + 3 + 3 = 8. Dividimos por 4: 8/4 = 2."}
+];
+
+const topics = ["Probabilidade","Transformações geométricas","Estatística"];
+const $ = id => document.getElementById(id);
+
+function renderQuestions(){
+ const root=$("questions");
+ root.innerHTML="";
+ questions.forEach(q=>{
+  const box=document.createElement("article"); box.className="question"; box.id="qbox"+q.id;
+  let body="";
+  if(q.type==="mc"){
+   body='<div class="options">'+q.opts.map((o,i)=>`<label><input type="radio" name="q${q.id}" value="${i}">${String.fromCharCode(65+i)}) ${o}</label>`).join("")+'</div>';
+  }else if(q.type==="number"){
+   body=`<div class="answer-row"><input class="answer-input" id="q${q.id}" type="text" inputmode="decimal" placeholder="Digite sua resposta" aria-label="Resposta da questão ${q.id}"></div>`;
+  }else if(q.type==="coords"){
+   body=`<div class="answer-row"><label>P' x: <input class="answer-input" id="q${q.id}x" type="number" placeholder="x"></label><label>P' y: <input class="answer-input" id="q${q.id}y" type="number" placeholder="y"></label></div>`;
+  }else if(q.type==="match"){
+   body=q.pairs.map((pair,i)=>`<div class="match-row"><div><b>${i+1}. ${pair[0]}</b></div><select id="q${q.id}_${i}" aria-label="Associação ${i+1} da questão ${q.id}"><option value="">Selecione a definição</option>${q.pairs.map((p,j)=>`<option value="${j}">${p[1]}</option>`).join("")}</select></div>`).join("");
+  }
+  box.innerHTML=`<div class="topic-tag">${q.topic}</div><div class="qmeta">Questão ${q.id} • ${q.level}</div><h3>${q.id}. ${q.stem}</h3>${body}<div class="feedback" id="fb${q.id}"></div>`;
+  root.appendChild(box);
+ });
+}
+function normalize(s){return String(s??"").trim().toLowerCase().replace(/\s/g,"").replace(",",".").replace("−","-");}
+function numberCorrect(value, accepted){
+ const v=normalize(value);
+ if(!v) return false;
+ if(accepted.some(a=>normalize(a)===v)) return true;
+ const num=Number(v.replace("%",""));
+ if(Number.isFinite(num)){
+   const allowed=accepted.map(a=>normalize(a)).filter(a=>!a.includes("/")&&!a.includes("√")&&!a.includes("raiz")).map(a=>Number(a.replace("%",""))).filter(Number.isFinite);
+   return allowed.some(a=>Math.abs(num-a)<0.025);
+ }
+ return false;
+}
+function isAnswered(q){
+ if(q.type==="mc") return document.querySelector(`input[name="q${q.id}"]:checked`)!==null;
+ if(q.type==="number") return $("q"+q.id).value.trim()!=="";
+ if(q.type==="coords") return $("q"+q.id+"x").value!=="" && $("q"+q.id+"y").value!=="";
+ if(q.type==="match") return q.pairs.every((_,i)=>$("q"+q.id+"_"+i).value!=="");
+ return false;
+}
+function check(q){
+ if(q.type==="mc"){
+  const el=document.querySelector(`input[name="q${q.id}"]:checked`);
+  return el && Number(el.value)===q.ans;
+ }
+ if(q.type==="number") return numberCorrect($("q"+q.id).value,q.answer);
+ if(q.type==="coords") return Number($("q"+q.id+"x").value)===q.x && Number($("q"+q.id+"y").value)===q.y;
+ if(q.type==="match") return q.pairs.every((_,i)=>Number($("q"+q.id+"_"+i).value)===i);
+ return false;
+}
+function answerText(q){
+ if(q.type==="mc") return String.fromCharCode(65+q.ans)+") "+q.opts[q.ans];
+ if(q.type==="number"||q.type==="coords") return q.display || (q.x+", "+q.y);
+ if(q.type==="match") return q.pairs.map((p,i)=>`${i+1} → ${p[1]}`).join("<br>");
+ return "";
+}
+function gradeQuiz(){
+ const missing=questions.filter(q=>!isAnswered(q));
+ if(missing.length){
+  $("incomplete").style.display="block";
+  $("incomplete").textContent=`Faltam responder ${missing.length} questão(ões): ${missing.map(q=>q.id).join(", ")}. Complete todas para gerar o diagnóstico.`;
+  missing[0] && $("qbox"+missing[0].id).scrollIntoView({behavior:"smooth",block:"center"});
+  return;
+ }
+ $("incomplete").style.display="none";
+ let correct=0; const byTopic={};
+ topics.forEach(t=>byTopic[t]={right:0,total:0});
+ questions.forEach(q=>{
+  const ok=check(q); if(ok)correct++;
+  byTopic[q.topic].total++; if(ok)byTopic[q.topic].right++;
+  const fb=$("fb"+q.id);
+  fb.className="feedback "+(ok?"correct":"incorrect");
+  fb.innerHTML=`<b>${ok?"Correto!":"Resposta incorreta."}</b> ${q.why}<br><span class="small"><b>Resposta:</b> ${answerText(q)}</span>`;
+ });
+ const pct=Math.round(correct/questions.length*100);
+ $("score").textContent=pct+"%";
+ $("scoreText").textContent=`Você acertou ${correct} de ${questions.length} questões.`;
+ const deg=correct/questions.length*360;
+ $("pie").style.background=`conic-gradient(var(--green) 0deg ${deg}deg,var(--red) ${deg}deg 360deg)`;
+ $("topicResults").innerHTML=topics.map(t=>{
+   const d=byTopic[t], p=Math.round(d.right/d.total*100);
+   const label=p>=80?"Maior facilidade":p>=60?"Desempenho intermediário":"Precisa de reforço";
+   return `<div class="topic-result"><div class="topic-result-head"><span>${t}</span><span>${d.right}/${d.total} • ${p}%</span></div><div class="progress"><div style="width:${p}%"></div></div><div class="small">${label}</div></div>`;
+ }).join("");
+ $("studyPlan").innerHTML=topics.map(t=>{
+  const d=byTopic[t], p=d.right/d.total*100;
+  let msg="";
+  if(p<50){
+   msg = t==="Probabilidade"?"Retome espaço amostral e evento. Faça lançamentos simulados de dado e moeda, liste todos os resultados possíveis e conte os favoráveis antes de calcular a fração.":t==="Transformações geométricas"?"Revise os três movimentos separadamente. Desenhe uma figura e aplique primeiro uma translação com vetor, depois uma rotação com centro e ângulo, e por fim uma reflexão em relação a um eixo.":"Refaça o exemplo da média, monte uma tabela com valor, desvio e desvio ao quadrado. Calcule a variância populacional dividindo por N e, só depois, extraia a raiz quadrada para achar o desvio padrão.";
+  }else if(p<80){
+   msg = t==="Probabilidade"?"Pratique questões com eventos certos, impossíveis e eventos favoráveis. Simplifique as frações e transforme alguns resultados em porcentagens.":t==="Transformações geométricas"?"Pratique leitura de vetores e identificação do centro, ângulo e sentido de rotação. Compare desenhos antes e depois de cada transformação.":"Pratique novos conjuntos de dados. Confira primeiro a média; depois calcule os desvios, os quadrados, a variância populacional e o desvio padrão.";
+  }else{
+   msg = t==="Probabilidade"?"Bom domínio. Para aprofundar, crie seus próprios eventos e compare as chances de ocorrência.":t==="Transformações geométricas"?"Bom domínio. Para aprofundar, represente translações, rotações e reflexões no plano cartesiano.":"Bom domínio. Para aprofundar, compare conjuntos com a mesma média e dispersões diferentes. Mantenha atenção à diferença entre variância populacional (N) e amostral (n−1).";
+  }
+  return `<div class="study"><b>${t} — ${Math.round(p)}%</b><br>${msg}</div>`;
+ }).join("");
+ $("resultado").style.display="block";
+ $("resultado").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function resetQuiz(){
+ questions.forEach(q=>{
+  if(q.type==="mc") document.querySelectorAll(`input[name="q${q.id}"]`).forEach(el=>el.checked=false);
+  if(q.type==="number") $("q"+q.id).value="";
+  if(q.type==="coords"){ $("q"+q.id+"x").value=""; $("q"+q.id+"y").value=""; }
+  if(q.type==="match") q.pairs.forEach((_,i)=>$("q"+q.id+"_"+i).value="");
+  const fb=$("fb"+q.id);fb.className="feedback";fb.innerHTML="";
+ });
+ $("resultado").style.display="none";$("incomplete").style.display="none";
+ window.scrollTo({top:$("questionario").offsetTop-70,behavior:"smooth"});
+}
+renderQuestions();
+</script>
+</body>
+</html>
